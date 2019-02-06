@@ -15,7 +15,7 @@ by Timing Web Applications](https://crypto.stanford.edu/~dabo/papers/webtiming.p
 
 Client-based attacks made these attacks more accessible, as attacks required significantly less time to perform, and were significantly more accurate and exploitable than their network-timing counterparts.
 
-2015 - mala discovered a [http://api.ma.la/redirect_or_not/](vulnerability in Flash) that allows to read the size of a response cross-domain [this was reported to Flash and not fixed](https://gist.github.com/mala/f86a849d15b2d60d7119e05f33b4b885#flash-and-cors).
+2015 - mala discovered a [vulnerability in Flash](http://api.ma.la/redirect_or_not/) that allows to read the size of a response cross-domain [this was reported to Flash and not fixed](https://gist.github.com/mala/f86a849d15b2d60d7119e05f33b4b885#flash-and-cors).
 
 2015 - In [The Clock is Still Ticking](https://tom.vg/papers/timing-attacks_ccs2015.pdf), Tom Van Goethem et.al started looking at improvements on the attacks presented in XS-Search by abusing browser APIs.
 

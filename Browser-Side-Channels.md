@@ -20,4 +20,4 @@ history.length; // leaks if there was a javascript/meta-refresh redirect
 The number of HTTP requests made by another site can be calculated using the network pool: http://crbug.com/843157 (working as intended).
 
 ## XSS Auditor
-If a given page has any scripts, and if the XSS auditor can be detected, then one can figure out the presence of a specific script, or form.
+If a given page has any scripts, and if the XSS auditor can be detected, then one can figure out the presence of a specific script, or form. See [here](Links#annex-xss-filters-information-leaks) for more details.

@@ -38,6 +38,7 @@ To defend against these attacks, browsers try to limit the amount of information
 The most common used mechanisms for measuring time are:
 1. [performance.now()](https://developers.google.com/web/updates/2012/08/When-milliseconds-are-not-enough-performance-now)
 2. [SharedArrayBuffer](https://github.com/tc39/security/issues/3)
+3. [etc](https://gruss.cc/files/fantastictimers.pdf)
 
 ### Request timing
 

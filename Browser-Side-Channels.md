@@ -37,7 +37,7 @@ Since the browser would only issue an HTTP request if there isn't something alre
 
 Cache probing is a [well known attack](https://dbaron.org/mozilla/visited-privacy#limits), and some browsers have been looking into having [separate cache storage](http://crbug.com/910708) for each origin, but no other solution is currently available.
 
-For demonstration purposes, here is some example code using overlong HTTP referrer and [Request.cache](https://developer.mozilla.org/en-US/docs/Web/API/Request/cache).
+For demonstration purposes, here is some example code using overlong HTTP referrer.
 ```html
 <iframe id=f></iframe>
 <script>

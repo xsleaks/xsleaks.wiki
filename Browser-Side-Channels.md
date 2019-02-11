@@ -48,7 +48,7 @@ For demonstration purposes, here is some example code using overlong HTTP referr
   await fetch(url, {cache: 'reload', mode: 'no-cors'});
   // Load the other page (you can also use <link rel=prerender>)
   // Note that index.html must have <img src=logo.jpg>
-  history.replaceState(1,1,'');
+  history.replaceState(1,1,'/');
   f.src = 'http://otherwebsite.com/index.html';
   await new Promise(r=>{f.onload=r;});
   // Check if the image was loaded.

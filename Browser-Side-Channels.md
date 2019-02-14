@@ -9,6 +9,24 @@ The [Window DOM API](https://html.spec.whatwg.org/multipage/window-object.html#t
 let win /*Any Window reference, either iframes, opener, or open()*/;
 win.frames.length;
 ```
+
+In some cases, different states have the same number of frames, preventing us from classifying them correctly.
+
+In those cases, you can try continuously recording the frame count, as it can lead to a pattern you might be able to use for timing certain milestones or detecting anomalies in the frame count during the application loading time.
+
+```js
+const tab = window.opener; // any Window reference
+const pattern = [];
+tab.location = 'https://target';
+
+const recorder = setInterval(() => pattern.push(tab.frames.length), 0);
+
+setTimeout(() => {
+   clearInterval(recorder);
+   console.log(pattern);
+}, 6 * 1000);
+```
+
 ### History Length
 The [History DOM API](https://html.spec.whatwg.org/multipage/history.html#history-3) documents that the history object can know how many entries there are in the history of the user. This leak can be used to detect when a cross-origin page had some types of navigations (eg, those via [history.pushState](https://developer.mozilla.org/en-US/docs/Web/API/History_API) or just normal navigations).
 

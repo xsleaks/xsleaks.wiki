@@ -12,7 +12,7 @@ win.frames.length;
 
 In some cases, different states have the same number of frames, preventing us from classifying them correctly.
 
-In those cases, you can try continuously recording the frame count, as it can lead to a pattern you might be able to use for timing certain milestones or detecting anomalies in the frame count during the application loading time.
+In those cases, you can try continuously recording the frame count, as it can lead to a pattern you might be able to use, either for timing certain milestones or detecting anomalies in the frame count during the application loading time.
 
 ```js
 const tab = window.opener; // any Window reference

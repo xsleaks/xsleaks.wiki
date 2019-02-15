@@ -15,7 +15,7 @@ In some cases, different states have the same number of frames, preventing us fr
 In those cases, you can try continuously recording the frame count, as it can lead to a pattern you might be able to use, either for timing certain milestones or detecting anomalies in the frame count during the application loading time.
 
 ```js
-const tab = window.opener; // any Window reference
+const tab = window.opener; // Any Window reference
 const pattern = [];
 tab.location = 'https://target';
 
@@ -213,3 +213,29 @@ By abusing the Cache API, and the browser's cache, one can measure how long it t
 
 ## XSS Auditor
 If a given page has any scripts, and if the XSS auditor can be detected, then one can figure out the presence of a specific script, or form. See [here](Links#annex-xss-filters-information-leaks) for more details.
+
+## Downloads Bar
+Some endpoints respond with a content disposition header set to "attachment", forcing the browser to download the response as a file. In some cases, the ability to detect whether or not a file was downloaded on a certain endpoint can leak information about the current user.
+
+When a Chromium based browser downloads a file, a bottom bar is integrated into the browser window.
+By monitoring the window height we could detect whether or not the "downloads bar" opened.
+
+```js
+// Any Window reference (can also be done using an iframe in some cases)
+const tab = window.opener;
+
+// The current window height
+const screenHeight = window.innerHeight;
+
+// The size of the chrome download bar on mac os x
+const downloadsBarSize = 49;
+
+tab.location = 'https://target';
+
+setTimeout(() => {
+    let margin = screenHeight - window.innerHeight;
+    if (margin === downloadsBarSize) {
+       return console.log('downloads bar detected');
+    }
+}, 5 * 1000);
+```

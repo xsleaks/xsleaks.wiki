@@ -132,7 +132,7 @@ This is useful for measuring the time it takes a GET request to load if protecte
 
 #### Frame timing
 
-This mechanism waits until all subresources finish loading. Note that in pages that set the `X-Frame-Options` header, this mechanism can only be used for measuring the network request, because subresources are not measured. Note that the difference between `onerror` and `onload` is often also important.
+This mechanism waits until all subresources finish loading. Note that in pages that set the `X-Frame-Options` header, this mechanism can only be used for measuring the network request, because subresources are not measured. Note that the difference between `onerror` and `onload` is often also important, as well as the number of times each event is triggered, as that reveals how many navigations happened inside the iframe.
 
 ```html
 <iframe name=f id=g></iframe>
@@ -211,8 +211,36 @@ One can still perform the attack with the noise added, although it requires a lo
 
 By abusing the Cache API, and the browser's cache, one can measure how long it takes for a simple request to be loaded from the different levels of caching. Assuming a longer response will take longer to load. By abusing techniques (such as "inflating" the response size), one can make the difference through timing more measurable.
 
-## XSS Auditor
-If a given page has any scripts, and if the XSS auditor can be detected, then one can figure out the presence of a specific script, or form. See [here](Links#annex-xss-filters-information-leaks) for more details.
+## XSS Filters
+If one can trigger and detect an XSS filter false positive, then one can figure out the presence of a specific element. This means that if it is possible to detect whether the filter triggered or not, then we can detect any difference in the elements blocked by XSS filters across two pages. It is easier to detect the XSS filter when it is enabled in [blocking mode](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection), as that blocks the loading of the page and all its subresources, making all browser side channels more obvious.
+
+### Location hash navigations
+One way to detect the XSS filter (in blocking mode) has triggered can be done by counting the number of times a navigation happens when changing the `location.hash`.
+1. [Frame timing](#frame-timing) - if a website can be put inside an iframe (that is, it has no `X-Frame-Options`), then one can count how many times the load event happened after a navigation to the same URL with a different `location.hash`. If the XSS filter triggered, then the number will be 2, otherwise it will be 1.
+1. [Cross-window timing](#cross-window-timing) - if the website can't be put inside an iframe, then one can do the same attack by timing how long it takes for a navigation to happen. Since `location.hash` changes don't trigger network requests, then by navigating the page to a URL with a different `location.hash`, then navigating it to `about:blank`, then triggering `history.back()`, if that triggers a network request
+1. [History length](#history-length) - same as before, but this works using `history.length`. By changing the location of another window quickly, before the browser has a chance to make a navigation, but enough time to change the `location.hash`, one can count how many entries exist in the `history.length` (3 for when the filter did not trigger, and 2 when it did).
+
+Example code for history length attack.
+```javascript
+let url = '//victim/?falsepositive=<script>xxxxx=1;';
+let win = open(url);
+// Wait for the window to be cross-origin
+await new Promise(r=>setInterval(()=>{try{win.origin.slice()}catch(e){r(e)}},1));
+// Change the location
+win.location = url + '#';
+// Skip one microtask
+await Promise.resolve(1);
+// Change the location to same-origin
+win.location = 'about:blank';
+// Wait for the window to be same-origin
+await new Promise(r=>setInterval(()=>r(win.document.defaultView),1));
+// See how many entries exist in the history
+if (win.history.length == 3) {
+  // XSS auditor did not trigger
+} else if (win.history.length == 2) {
+  // XSS auditor triggered
+}
+```
 
 ## Downloads Bar
 Some endpoints respond with a content disposition header set to "attachment", forcing the browser to download the response as a file. In some cases, the ability to detect whether or not a file was downloaded on a certain endpoint can leak information about the current user.

@@ -242,9 +242,10 @@ if (win.history.length == 3) {
 }
 ```
 
-## Downloads Bar
+## Downloads
 Some endpoints respond with a content disposition header set to "attachment", forcing the browser to download the response as a file. In some cases, the ability to detect whether or not a file was downloaded on a certain endpoint can leak information about the current user.
 
+### Downloads bar
 When a Chromium based browser downloads a file, a bottom bar is integrated into the browser window.
 By monitoring the window height we could detect whether or not the "downloads bar" opened.
 
@@ -267,3 +268,11 @@ setTimeout(() => {
     }
 }, 5 * 1000);
 ```
+
+### Downloads don't redirect
+Another way to test for the content-disposition: attachment header is to check if a navigation redirected the page. At least in Chrome, if a page load triggers a download, it will not trigger the navigation.
+
+The leak will work roughly like this:
+1. open a new window and load evil.com
+1. navigate the window to //vimctim/maybe_download
+1. after a timeout, check if the window is still same-origin

@@ -293,5 +293,5 @@ x.onload = function(){
     if(x.contentWindow.length) console.log('text/html')
     else console.log('not text/html')
 }
-document.head.appendChild(x);
+document.body.appendChild(x);
 ```

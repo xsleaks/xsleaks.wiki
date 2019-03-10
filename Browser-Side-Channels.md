@@ -279,11 +279,11 @@ The leak will work roughly like this:
 
 
 ## Object Typemustmatch
-The [Object DOM API](https://www.w3.org/TR/html50/embedded-content-0.html#the-object-element) documents that the `object` element can be loaded depended on the `Content-type` header.
+The [Object DOM API](https://www.w3.org/TR/html50/embedded-content-0.html#the-object-element) documents that the `object` element can be loaded depending on the `Content-type` header.
 
 > The `typemustmatch` attribute is a boolean attribute whose presence indicates that the resource specified by the `data` attribute is only to be used if the value of the type attribute and the `Content-Type` of the aforementioned resource match.
 
-This functionality can be used to determine whether the response has the `Content-type: text/html`.
+This functionality can be used to determine whether the response has the `Content-type: text/html` because if the embeded object was loaded successfully the number of frames will increase. 
 
 ```javascript
 let url = 'https://example.org'

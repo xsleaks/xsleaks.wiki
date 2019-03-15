@@ -287,7 +287,7 @@ Currently, the Chromium-based browsers don't support the attribute `typemustmatc
 
 This functionality can be used to determine whether the response has the `Content-type: text/html` because if the embedded object was loaded successfully the number of frames will increase. 
 
-Worth to mention is that `typemustmatch` also ensures that the server responded with a `200 OK` header. Hence, it is possible to detect error pages as well. 
+Worth to mention, `typemustmatch` also ensures that the server responded with a `200 OK` header or the resource won't be loaded otherwise. Hence, it is possible to detect error pages as well. 
 
 Moreover, if the object wasn't loaded its height and width equal to 0 and is greater than it otherwise. That allows detecting any content-type of the response and distinguish between error pages.
 

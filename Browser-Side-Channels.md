@@ -283,15 +283,18 @@ The [Object DOM API](https://www.w3.org/TR/html50/embedded-content-0.html#the-ob
 
 > The `typemustmatch` attribute is a boolean attribute whose presence indicates that the resource specified by the `data` attribute is only to be used if the value of the type attribute and the `Content-Type` of the aforementioned resource match.
 
-This functionality can be used to determine whether the response has the `Content-type: text/html` because if the embeded object was loaded successfully the number of frames will increase. 
+Currently, the Chromium-based browsers don't support the attribute `typemustmatch` but the Firefox does.
+
+This functionality can be used to determine whether the response has the `Content-type: text/html` because if the embedded object was loaded successfully the number of frames will increase. 
+
+Worth to mention is that `typemustmatch` also ensures that the server responded with a `200 OK` header. Hence, it is possible to detect error pages as well. 
+
+Moreover, if the object wasn't loaded its height and width equal to 0 and is greater than it otherwise. That allows detecting any content-type of the response and distinguish between error pages.
 
 ```javascript
 let url = 'https://example.org'
-var x = document.createElement('iframe');
-x.src = `data:text/html,<object data="${url}" type=text/html typemustmatch></object>`;
-x.onload = function(){
-    if(x.contentWindow.length) console.log('text/html')
-    else console.log('not text/html')
-}
+let mime = 'application/json'
+let x = document.createElement('iframe');
+x.src = `data:text/html,<object id=obj type="${mime}" data="${url}" typemustmatch><script>onload = ()=>{console.log(obj.clientHeight)}%3c/script></object>`;
 document.body.appendChild(x);
 ```

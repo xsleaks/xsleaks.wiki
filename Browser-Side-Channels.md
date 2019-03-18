@@ -283,7 +283,6 @@ The observation is that even though the download attempt doesn't trigger an `onl
 
 ```javascript
 onmessage = e => console.log(e.data);
-onmessage = e => console.log(e.data);
 var ifr = document.createElement('iframe');
 var url = 'http://bug.bounty/Examples/file.php';
 ifr.src = `data:text/html,\

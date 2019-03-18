@@ -25,7 +25,7 @@ As such, the defense against a given page will vary depending on the way they ar
 
 Unless a website needs to be inside an iframe, using `X-Frame-Options: DENY` will severely limit the amount of information leaks on a website. Most sites probably are already using `X-Frame-Options` to defend against clickjacking, but it also helps to defend against XSLeaks.
 
-If a website has to be embedded in other sites (ads, widgets, and so on), then the information contained inside it should be as constant and predictable as possible. For example, if the iframe displays the display picture of the user, it might be possible for the attacker to discover the identity of the user, by checking if the browser cached the image of the user (so any subresources that might leak the identify of the user shouldn't be cached, for example).
+If a website has to be embedded in other sites (ads, widgets, and so on), then the information contained inside it should be as constant and predictable as possible. For example, if the iframe displays the display picture of the user, it might be possible for the attacker to discover the identity of the user, by checking if the browser cached the image of the user (so any subresources that might leak the identity of the user shouldn't be cached, for example).
 
 ### `SameSite=strict` cookies
 
@@ -50,7 +50,7 @@ Hopefully by first checking for HTTP Referrers, the exceptions will be rare, but
 1. Ask the user to "confirm" their action - for example, by showing a button that requests the user to repeat or to confirm the action they are about to take.
 1. Ask the user to click on a button to reload the page (note that this shouldn't be done without user interaction!)
 
-By asking the user for confirmation, the attack will be slowed down the the interaction by the user. As such, `SameSite=strict` cookies are one of the best tools we have to differentiate user behavior from attacks, and requiring user interaction would significantly limit the speed of the attack, and the amount of information leaked.
+By asking the user for confirmation, the attack will be slowed down by the interaction by the user. As such, `SameSite=strict` cookies are one of the best tools we have to differentiate user behavior from attacks, and requiring user interaction would significantly limit the speed of the attack, and the amount of information leaked.
 
 ## Protecting subresources
 

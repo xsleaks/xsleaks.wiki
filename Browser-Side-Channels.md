@@ -278,7 +278,7 @@ The leak will work roughly like this:
 1. after a timeout, check if the window is still same-origin
 
 ### Detecting download without the timeout.
-There is another way to detect whether the navigation happened without using any timeouts, that can be helpful to perform hundreds of requests at the same time without worrying about unprecise timings. 
+There is another way to detect whether the download attempt happened without using any timeouts, that can be helpful to perform hundreds of requests at the same time without worrying about unprecise timings. 
 The observation is that even though the download attempt doesn't trigger an `onload` event the window still "waits" for the resource to be downloaded. Therefore, one could include an iframe inside an iframe to detect `window.onload`, and then since download doesn't trigger navigation the iframe will point to `about:blank`, hence, it is possible to differentiate the origin.
 
 ```javascript

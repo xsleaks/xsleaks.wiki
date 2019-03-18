@@ -283,9 +283,19 @@ The observation is that even though the download attempt doesn't trigger an `onl
 
 ```javascript
 onmessage = e => console.log(e.data);
+onmessage = e => console.log(e.data);
 var ifr = document.createElement('iframe');
-var url = 'resource_url';
-ifr.src = `data:text/html,<object id='i' data="${url}" type=text/html></iframe><script>onload=()=>{;try{i.contentWindow.location.href;top.postMessage('download attempt','*')}catch(e){top.postMessage('no download','*');}}%3c/script>`
+var url = 'http://bug.bounty/Examples/file.php';
+ifr.src = `data:text/html,\
+            <iframe id='i' src="${url}" ></iframe>
+            <script>onload=()=>{
+                try{
+                    i.contentWindow.location.href;
+                    top.postMessage('download attempt','*');
+                }catch(e){
+                    top.postMessage('no download','*');
+                }
+            }%3c/script>`;
 ifr.onload = ()=>{ifr.remove();}
 document.body.appendChild(ifr);
 ```

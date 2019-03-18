@@ -277,6 +277,18 @@ The leak will work roughly like this:
 1. navigate the window to //vimctim/maybe_download
 1. after a timeout, check if the window is still same-origin
 
+### Detecting download without the timeout.
+There is another way to detect whether the navigation happened without using any timeouts, that can be helpful to perform hundreds of requests at the same time without worrying about unprecise timings. 
+The observation is that even though the download attempt doesn't trigger an `onload` event the window still "waits" for the resource to be downloaded. Therefore, one could include an iframe inside an iframe to detect `window.onload`, and then since download doesn't trigger navigation the iframe will point to `about:blank`, hence, it is possible to differentiate the origin.
+
+```javascript
+onmessage = e => console.log(e.data);
+var ifr = document.createElement('iframe');
+var url = 'resource_url';
+ifr.src = `data:text/html,<object id='i' data="${url}" type=text/html></iframe><script>onload=()=>{;try{i.contentWindow.location.href;top.postMessage('download attempt','*')}catch(e){top.postMessage('no download','*');}}%3c/script>`
+ifr.onload = ()=>{ifr.remove();}
+document.body.appendChild(ifr);
+```
 
 ## Object Typemustmatch
 The [Object DOM API](https://www.w3.org/TR/html50/embedded-content-0.html#the-object-element) documents that the `object` element can be loaded depending on the `Content-type` header.

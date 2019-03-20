@@ -44,6 +44,10 @@ Note that the behavior on what to do when the `SameSite=strict` cookie is not pr
 * The cookie will not be present if it is linked to from a news article, blog post, reddit, hackernews, slashdot, etc.
 * The cookie will not be present if it is navigated from a part of the application or site that might be hosted in another domain (eg, integrations with OAuth, PayPal, etc).
 
+**Note**: There are a few gotchas that you need to keep in mind:
+1. It is important to prevent browsers from caching the document with the `SameSite=strict` cookie set. You can do this without negatively impacting performance by using `Vary: Cookie`.
+1. This has to be checked server-side, since `document.cookie` always includes `SameSite=strict` cookies, even if the request was cross-site (they are just not included in the HTTP request, but the DOM API will include them).
+
 ### Mitigations
 
 Hopefully by first checking for HTTP Referrers, the exceptions will be rare, but since some of these exceptions will be out of the control of the developer, care must be taken on what is the best user experience without leaving the page vulnerable to attack. Here are some examples on things that could be done to mitigate the attack:

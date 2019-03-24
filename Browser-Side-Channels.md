@@ -84,6 +84,20 @@ For demonstration purposes, here is some example code using overlong HTTP referr
 </script>
 ```
 
+### CSP Violation Events
+
+The CSP's [Violation DOM Event](https://w3c.github.io/webappsec-csp/#violation-events) object created when a CSP violation happens includes a blocked host. This leak can be used to know which domain a cross-origin page redirects to.
+```html
+<meta http-equiv="Content-Security-Policy" content="default-src 'unsafe-inline' example.com">
+<script>
+document.addEventListener('securitypolicyviolation', e => {
+  // goes through here if a 3xx redirect to another domain happened
+  console.log(e.blockedURI);
+});
+fetch('https://example.com/redirect', {mode: 'no-cors',credentials: 'include'});
+</script>
+```
+
 ### Media Size
 
 Images, Videos, Audio and a few other resources allow for measuring their duration (in the case for video and audio) and size (for images).

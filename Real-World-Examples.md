@@ -1,10 +1,10 @@
 # Examples of XS-Searches that happened in the real world.
 
 ## 2019
-| No | Author | Date | Impact | Tags | URL | 
-| -: | :----- | :--: | :----: | :--: | :-: |
-| 1. | [Tom Anthony] | 03/04 | Facebook ID confirmation | [Error Events] | [link](http://www.tomanthony.co.uk/blog/) |
-| 2. | [@terjanq] | 03/21 | Google Books leakage | [XSS Filters] [window.length] | [link](https://medium.com/@terjanq/google-books-x-hacking-29c249862f19) | 
+| Date | Author |  Impact | Tags | URL | 
+| :--: | :----: |  :----: | :--: | :-: |
+| 03/04 | [Tom Anthony]| Facebook ID confirmation | [Error Events] | [link](http://www.tomanthony.co.uk/blog/) |
+| 03/21 | [@terjanq] | Google Books leakage | [XSS Filters] [window.length] | [link](https://medium.com/@terjanq/google-books-x-hacking-29c249862f19) | 
 
 
 

@@ -225,6 +225,21 @@ One can still perform the attack with the noise added, although it requires a lo
 
 By abusing the Cache API, and the browser's cache, one can measure how long it takes for a simple request to be loaded from the different levels of caching. Assuming a longer response will take longer to load. By abusing techniques (such as "inflating" the response size), one can make the difference through timing more measurable.
 
+```javascript
+caches.open("cache").then((cache) => {
+	fetch("https://example.org", {
+		mode: "no-cors",
+		credentials: "include"
+	}).then((response) => {
+		var start  = performance.now();
+		cache.put(new Request("leak"), response.clone()).then(() => {
+			var end  = performance.now();
+			console.log(end - start);
+		});
+	});
+});
+```
+
 ## XSS Filters
 If one can trigger and detect an XSS filter false positive, then one can figure out the presence of a specific element. This means that if it is possible to detect whether the filter triggered or not, then we can detect any difference in the elements blocked by XSS filters across two pages. It is easier to detect the XSS filter when it is enabled in [blocking mode](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection), as that blocks the loading of the page and all its subresources, making all browser side channels more obvious.
 

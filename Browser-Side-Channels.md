@@ -328,23 +328,3 @@ ifr.onload = ()=>{ifr.remove();}
 document.body.appendChild(ifr);
 ```
 
-## Object Typemustmatch
-The [Object DOM API](https://www.w3.org/TR/html50/embedded-content-0.html#the-object-element) documents that the `object` element can be loaded depending on the `Content-type` header.
-
-> The `typemustmatch` attribute is a boolean attribute whose presence indicates that the resource specified by the `data` attribute is only to be used if the value of the type attribute and the `Content-Type` of the aforementioned resource match.
-
-Currently, the Chromium-based browsers don't support the attribute `typemustmatch` but the Firefox does.
-
-This functionality can be used to determine whether the response has the `Content-type: text/html` because if the embedded object was loaded successfully the number of frames will increase. 
-
-Worth to mention, `typemustmatch` also ensures that the server responded with a `200 OK` header or the resource won't be loaded otherwise. Hence, it is possible to detect error pages as well. 
-
-Moreover, if the object wasn't loaded its height and width equal to 0 and is greater than it otherwise. That allows detecting any content-type of the response and distinguish between error pages.
-
-```javascript
-let url = 'https://example.org'
-let mime = 'application/json'
-let x = document.createElement('iframe');
-x.src = `data:text/html,<object id=obj type="${mime}" data="${url}" typemustmatch><script>onload = ()=>{console.log(obj.clientHeight)}%3c/script></object>`;
-document.body.appendChild(x);
-```

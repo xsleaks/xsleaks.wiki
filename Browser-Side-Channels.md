@@ -216,7 +216,7 @@ Current public mechanism to learn size of cross-site requests is [with Flash](ht
 
 By [abusing the Cache API](https://github.com/whatwg/storage/issues/31) and the quota a single origin receives, it's possible to measure the size of a single response. To protect against this attack browsers add random noise to the quota calculation.
 
-1. Firefox adds a random number up to 100K and reduces accuracy to the closest 20K ([code](https://dxr.mozilla.org/mozilla-central/rev/c2593a3058afdfeaac5c990e18794ee8257afe99/dom/cache/FileUtils.cpp#55)).
+1. Firefox adds a random number up to 100kB and reduces accuracy to the closest 20kB ([code](https://dxr.mozilla.org/mozilla-central/rev/c2593a3058afdfeaac5c990e18794ee8257afe99/dom/cache/FileUtils.cpp#55)).
 2. Chrome adds a random number up to 14,431K ([code](https://cs.chromium.org/chromium/src/content/browser/cache_storage/cache_storage_cache.cc?sq=package:chromium&g=0&l=77&rcl=04c12de4190f83585843ae0f9e574833da7e4239)).
 
 One can still perform the attack with the noise added, although it requires a lot more requests.

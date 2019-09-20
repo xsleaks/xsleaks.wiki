@@ -328,3 +328,12 @@ ifr.onload = ()=>{ifr.remove();}
 document.body.appendChild(ifr);
 ```
 
+### Detecting cross-origin server-side redirects
+A server-side redirect can be detected from a cross-origin page when the destination URL increase in size and reflects a user input, either in the form of a query string parameter or a path.
+
+The following technique relies on the fact it is possible to induce an error in most web-servers by overloading the request parameters/path.
+
+Since the redirect increases the size of the URL, it can be detected by sending exactly one character less than the server maximum capacity, that way, if the size increases the server will respond with an error code which can be detected from a cross-origin page using common DOM APIs.
+
+POC (https://xsleaks.github.io/xsleaks/examples/redirect/)
+

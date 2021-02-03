@@ -1,8 +1,12 @@
+**There is a new updated & refreshed wiki [github.com/xsleaks/wiki](https://github.com/xsleaks/wiki) rendered at [xsleaks.dev](https://xsleaks.dev/)**
+
 ## Well-known DOM APIs
 
 There are a few well known DOM APIs that leak cross origin information.
 
 ### Frame Count
+*A refreshed article is available [here](https://xsleaks.dev/docs/attacks/frame-counting/)*
+
 The [Window DOM API](https://html.spec.whatwg.org/multipage/window-object.html#the-window-object) documents how to traverse across cross origin windows (under _other browsing contexts_). One of these is the number of frames in the document (window.length).
 
 ```javascript
@@ -28,6 +32,8 @@ setTimeout(() => {
 ```
 
 ### History Length
+*A refreshed article is available [here](https://xsleaks.dev/docs/attacks/navigations/)*
+
 The [History DOM API](https://html.spec.whatwg.org/multipage/history.html#history-3) documents that the history object can know how many entries there are in the history of the user. This leak can be used to detect when a cross-origin page had some types of navigations (eg, those via [history.pushState](https://developer.mozilla.org/en-US/docs/Web/API/History_API) or just normal navigations).
 
 Note that for detecting navigations on pages that can be iframed, it is possible to just count how many times the onload event was triggered (see [Frame timing](#frame-timing)), in cases when the page can't be inside a frame, then this mechanism can be useful.
@@ -36,6 +42,7 @@ Note that for detecting navigations on pages that can be iframed, it is possible
 history.length; // leaks if there was a javascript/meta-refresh redirect
 ```
 ### Error Events
+*A refreshed article is available [here](https://xsleaks.dev/docs/attacks/error-events/)*
 
 For most HTML elements that load subresources have error events that are triggered in the case of a response error (eg, error 500, 404, etc) as well as parsing errors.
 
@@ -44,6 +51,7 @@ One can abuse this, in two ways:
 1. By checking if a user has loaded a specific resource in the past (by forcing an HTTP error unless the resource is cached).
 
 #### Cache and Error Events
+*A refreshed article is available [here](https://xsleaks.dev/docs/attacks/cache-probing/#cache-probing-with-error-events)*
 
 One way to "force" an error when fetching a subresource (unless cached), is by forcing the server to reject the request based on data that isn't part of the cache key. There are several ways to do this, for example:
 1. If the server has a Web Application Firewall, one can trigger a false positive (for example, one could try to force the server to trigger DoS protection by doing many network requests in a short period of time).
@@ -103,6 +111,7 @@ fetch('https://example.com/redirect', {mode: 'no-cors',credentials: 'include'});
 Images, Videos, Audio and a few other resources allow for measuring their duration (in the case for video and audio) and size (for images).
 
 ## Timing
+*A refreshed article is available [here](https://xsleaks.dev/docs/attacks/timing-attacks/clocks/)*
 
 For timing we have to consider two factors:
 1. A consequence to observe in another window/origin (eg, network, javascript, etc).
@@ -111,6 +120,7 @@ For timing we have to consider two factors:
 To defend against these attacks, browsers try to limit the amount of information leaked across windows/origins, and in some cases, also try to limit the accuracy of different mechanisms for measuring time.
 
 ### Measuring time
+*Refreshed articles are available [here](https://xsleaks.dev/docs/attacks/timing-attacks/network-timing/)*
 
 The most common used mechanisms for measuring time are:
 1. [performance.now()](https://developers.google.com/web/updates/2012/08/When-milliseconds-are-not-enough-performance-now)
@@ -118,6 +128,7 @@ The most common used mechanisms for measuring time are:
 3. [etc](https://gruss.cc/files/fantastictimers.pdf)
 
 ### Request timing
+*Refreshed articles are available [here](https://xsleaks.dev/docs/attacks/timing-attacks/network-timing/)*
 
 This type of measurement can be mitigated with [same-site cookies](https://tools.ietf.org/html/draft-ietf-httpbis-rfc6265bis-02#section-5.3.7) in strict mode (for GET requests), or in lax mode (for POST requests). Using same-site cookies in lax mode is not safe, as it can be bypassed by timing [navigation requests](#navigation-requests).
 
@@ -128,6 +139,8 @@ let request_time = performance.now() - before
 ```
 
 #### Cross-document request timing
+*A refreshed articles is available [here](https://xsleaks.dev/docs/attacks/timing-attacks/connection-pool/)*
+
 [In chrome](http://crbug.com/843157) the number of HTTP requests made by another window/document can be calculated using the network pool. To do this, the attacker needs two windows/documents.
 
 Window A:
@@ -139,12 +152,14 @@ Window B:
 * fetch('//attacker.com') in a loop and time how long the request took
 
 ### Navigation requests
+*Refreshed articles are available [here](https://xsleaks.dev/docs/attacks/timing-attacks/network-timing/)*
 
 These techniques are used for measuring the time it takes a navigation request to load.
 
 This is useful for measuring the time it takes a GET request to load if protected by same-site cookies in lax mode. This can be mitigated with [same-site cookies](https://tools.ietf.org/html/draft-ietf-httpbis-rfc6265bis-02#section-5.3.7) in strict mode.
 
 #### Frame timing
+*A refreshed articles is available [here](https://xsleaks.dev/docs/attacks/timing-attacks/network-timing/#sandboxed-frame-timing-attacks)*
 
 This mechanism waits until all subresources finish loading. Note that in pages that set the `X-Frame-Options` header, this mechanism can only be used for measuring the network request, because subresources are not measured. Note that the difference between `onerror` and `onload` is often also important, as well as the number of times each event is triggered, as that reveals how many navigations happened inside the iframe.
 
@@ -160,6 +175,7 @@ g.onerror = g.onload = ()=>{
 ```
 
 #### Cross-window timing
+*Refreshed articles are available [here](https://xsleaks.dev/docs/attacks/timing-attacks/network-timing/#cross-window-timing-attacks) and [here](https://xsleaks.dev/docs/attacks/timing-attacks/hybrid-timing/#frame-timing-attacks-hybrid)*
 
 This mechanism is only useful when a page uses `X-Frame-Options` and one is interested on the subresources being loaded, or in the javascript code executing for other attacks (such as establishing the starting time for [cross-document request timing](#cross-document-request-timing) or [multi-threaded JavaScript](#multi-threaded-javascript)).
 
@@ -182,6 +198,7 @@ postMessage('','*');
 w=open('//www.google.com/robots.txt');
 ```
 ### JavaScript Execution
+*A refreshed article is available [here](https://xsleaks.dev/docs/attacks/timing-attacks/execution-timing/)
 
 Measuring JavaScript execution can be useful for understanding when certain events are triggered, and how long some operations take.
 
@@ -194,6 +211,7 @@ Examples:
 In browsers other than Chrome, all JavaScript code (even cross-origin) runs in the same thread, which means that one can measure for how long code runs in another origin by measuring how long it takes for code to run next in the event pool.
 
 #### Multi-threaded JavaScript
+*A refreshed article is available [here](https://xsleaks.dev/docs/attacks/timing-attacks/execution-timing/#service-workers)*
 
 In Chrome, every site runs in a different process, and every process has their own thread, which means that in order to measure the timing of JavaScript execution in another thread, we have to measure it in a different way. One way to do this is by:
 1. Register a service worker on the attacker's origin.
@@ -222,6 +240,7 @@ By [abusing the Cache API](https://github.com/whatwg/storage/issues/31) and the 
 One can still perform the attack with the noise added, although it requires a lot more requests.
 
 ### Cache Timing
+*A refreshed article is available [here](https://xsleaks.dev/docs/attacks/cache-probing/)*
 
 By abusing the Cache API, and the browser's cache, one can measure how long it takes for a simple request to be loaded from the different levels of caching. Assuming a longer response will take longer to load. By abusing techniques (such as "inflating" the response size), one can make the difference through timing more measurable.
 
@@ -241,9 +260,12 @@ caches.open("cache").then((cache) => {
 ```
 
 ## XSS Filters
+
 If one can trigger and detect an XSS filter false positive, then one can figure out the presence of a specific element. This means that if it is possible to detect whether the filter triggered or not, then we can detect any difference in the elements blocked by XSS filters across two pages. It is easier to detect the XSS filter when it is enabled in [blocking mode](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection), as that blocks the loading of the page and all its subresources, making all browser side channels more obvious.
 
 ### Location hash navigations
+*A refreshed article is available [here](https://xsleaks.dev/docs/attacks/navigations/)*
+
 One way to detect the XSS filter (in blocking mode) has triggered can be done by counting the number of times a navigation happens when changing the `location.hash`.
 1. [Frame timing](#frame-timing) - if a website can be put inside an iframe (that is, it has no `X-Frame-Options`), then one can count how many times the load event happened after a navigation to the same URL with a different `location.hash`. If the XSS filter triggered, then the number will be 2, otherwise it will be 1.
 1. [Cross-window timing](#cross-window-timing) - if the website can't be put inside an iframe, then one can do the same attack by timing how long it takes for a navigation to happen. Since `location.hash` changes don't trigger network requests, then by navigating the page to a URL with a different `location.hash`, then navigating it to `about:blank`, then triggering `history.back()`, if that triggers a network request
@@ -272,9 +294,13 @@ if (win.history.length == 3) {
 ```
 
 ## Downloads
+*A refreshed article is available [here](https://xsleaks.dev/docs/attacks/navigations/)*
+
 Some endpoints respond with a content disposition header set to "attachment", forcing the browser to download the response as a file. In some cases, the ability to detect whether or not a file was downloaded on a certain endpoint can leak information about the current user.
 
 ### Downloads bar
+*A refreshed article is available [here](https://xsleaks.dev/docs/attacks/navigations/)*
+
 When a Chromium based browser downloads a file, a bottom bar is integrated into the browser window.
 By monitoring the window height we could detect whether or not the "downloads bar" opened.
 
@@ -299,6 +325,8 @@ setTimeout(() => {
 ```
 
 ### Downloads don't redirect
+*A refreshed article is available [here](https://xsleaks.dev/docs/attacks/navigations/)*
+
 Another way to test for the content-disposition: attachment header is to check if a navigation redirected the page. At least in Chrome, if a page load triggers a download, it will not trigger the navigation.
 
 The leak will work roughly like this:
@@ -329,6 +357,8 @@ document.body.appendChild(ifr);
 ```
 
 ### Detecting cross-origin server-side redirects
+*A refreshed article is available [here](https://xsleaks.dev/docs/attacks/navigations/#server-side-redirects)*
+
 A server-side redirect can be detected from a cross-origin page when the destination URL increase in size and reflects a user input, either in the form of a query string parameter or a path.
 
 The following technique relies on the fact it is possible to induce an error in most web-servers by overloading the request parameters/path.
